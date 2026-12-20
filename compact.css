@@ -1,0 +1,185 @@
+@media (max-aspect-ratio: 6/5), (max-width: 780px) and (min-height: 550px) {
+  .intro{top:20%;padding:0 10px}
+  #choose-title{font-size:clamp(33px,7.7vw,62px)}
+  .choices{--size:min(44vw,43vh);bottom:4.5%;gap:5vw}
+  .plaque{width:92%;gap:4px;padding:0 7px 0 0;border-radius:13px;font-size:clamp(19px,4.3vw,30px)}
+  .plaque img{height:min(9vw,50px)}
+  .plaque .icon{width:14px}
+  .companion small{font-size:clamp(12px,3vw,18px)}
+  .companion:before{height:44vw}
+  #vitals{top:calc(var(--top) + 60px);width:calc(100% - 2 * var(--edge));padding:12px 18px;display:grid;grid-template-columns:1fr 46%;gap:3px 12px;border-radius:18px}
+  #rename{font-size:23px;max-width:100%;min-width:0}
+  #stage{grid-column:1;line-height:1;font-size:13px}
+  .growth{grid-column:2;grid-row:1 / 3;border:0;padding:0;align-self:center;text-align:right}
+  .stat{margin:0;font-size:14px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);grid-column:1/-1;gap:5vw;margin-top:7px}
+  #tools{top:calc(var(--top) + 185px);flex-direction:row;justify-content:space-evenly;left:var(--edge);gap:6px}
+  #tools .utility{font-size:14px;padding:8px;flex:1;justify-content:center;gap:7px;min-height:41px}
+  #tools .icon{width:20px}
+  #room.hatching #tools{left:auto;bottom:auto;top:calc(var(--top) + 54px)}
+  #room.hatching #nest{width:min(74vw,40vh)}
+  #incubation{top:23%}
+  #thought{top:calc(var(--top) + 244px);max-width:90vw;font-size:15px;padding:9px 14px}
+  #nest{width:min(76vw,calc(55vh - 144px));bottom:16.5%}
+  #dock{padding:6px;border-radius:18px;bottom:max(3%,env(safe-area-inset-bottom));width:min(94%,680px)}
+  #dock button{font-size:clamp(11px,2.65vw,16px);width:auto;flex:1;font-weight:600}
+  #dock #adventure{flex:1.26}
+  #dock b{right:0;font-size:11px;min-width:17px;padding:1px 3px}
+  #dock img,#dock .icon{width:clamp(39px,10vw,64px);height:auto}
+  .dress-up-active #nest{width:min(78vw,44vh);bottom:37%}
+  .playing #nest{width:min(68vw,42vh)}
+}
+@media (max-width:550px) {
+  .logo{font-size:clamp(20px,6.1vw,29px);gap:5px}
+  .top nav{gap:6px}
+  .round{width:39px;height:39px}
+  .round .icon{width:21px;height:21px}
+  .intro p{max-width:90%;margin:auto;font-size:16px;text-wrap:balance}
+  #choose-title{font-size:clamp(38px,11vw,56px);max-width:8em;line-height:1.02;margin:2vh auto}
+  .overline{gap:5px}
+  .overline:before,.overline:after{width:34px}
+  .plaque{width:99%;min-height:45px}
+  .companion small{font-size:clamp(11px,3.15vw,16px)}
+  #sheet{padding:22px 18px}
+  #sheet h2{font-size:24px;padding-right:35px}
+  #inside .tabs button{font-size:14px;padding:10px 7px}
+  .actions{flex-wrap:wrap}
+  #tools .utility{font-size:13px;padding:6px;white-space:nowrap}
+  #wardrobe{padding:12px 13px;border-radius:16px}
+  .wardrobe-heading{gap:10px;font-size:13px}
+  .wardrobe-heading h2{font-size:22px}
+  .wardrobe-heading .gold{font-size:14px;padding:6px 12px}
+  #wardrobe p{font-size:13px}
+  #notice{bottom:20%;font-size:14px;padding:8px 12px}
+}
+@media (max-width:550px) and (min-height:760px){
+  .choices{bottom:7%}
+  .intro{top:23%}
+  #incubation{top:25%}
+  #room.hatching #nest{bottom:19%}
+  #warm{bottom:8.5%}
+}
+@media (max-height:690px) and (max-aspect-ratio:6/5), (max-height:690px) and (max-width:780px) {
+  #choose-title{font-size:clamp(30px,min(10vw,6vh),42px);margin:1.3vh auto}
+  .intro{top:15%}
+  .intro p{font-size:14px}
+  #vitals{padding:8px 12px;gap:2px;top:calc(var(--top) + 48px)}
+  #rename{font-size:19px}
+  #stage,.stat{font-size:12px}
+  .meter{height:5px;margin-top:3px}
+  #tools{top:calc(var(--top) + 145px)}
+  #tools .utility{min-height:35px;padding:4px}
+  #thought{top:calc(var(--top) + 188px);padding:6px 12px;font-size:13px}
+  #nest{width:min(70vw,calc(61vh - 146px));bottom:16%}
+  #incubation{top:22%}
+  #room.hatching #nest{width:min(58vw,38vh)}
+  #wardrobe-grid img{height:39px}
+  #wardrobe-grid{gap:6px}
+  .wardrobe-item{min-width:78px;font-size:11px}
+  .dress-up-active #nest{width:min(55vw,37vh);bottom:39%}
+}
+@media (max-height:620px) and (min-aspect-ratio:6/5) {
+  :root{--edge:12px}
+  .round{width:37px;height:37px}
+  .logo{font-size:23px}
+  .intro{top:12%}
+  .intro p{font-size:14px}
+  h1{font-size:6.6vh}
+  .choices{--size:min(40vw,41vh)}
+  .plaque{min-height:36px;font-size:20px}
+  .plaque img{height:38px}
+  .companion small{font-size:12px}
+  #incubation{top:12%}
+  #room.hatching #nest{bottom:19%;width:38vh}
+  #warm{font-size:16px;padding:8px 20px;min-height:35px}
+  #vitals{display:block;top:17%;width:23%;padding:12px}
+  .stats{display:block}
+  #stage,.stat{font-size:12px}
+  #rename{font-size:20px}
+  .stat{margin-top:8px}
+  .growth{padding-bottom:6px;text-align:left}
+  .meter{height:5px;margin-top:3px}
+  #tools,#room.hatching #tools{left:auto;top:18%;bottom:auto;gap:7px;flex-direction:column}
+  #tools .utility{padding:6px 10px;font-size:13px;min-height:36px;justify-content:flex-start}
+  #dock{padding:3px 8px;border-radius:16px;bottom:2%;width:auto}
+  #dock button{width:min(14vw,99px);flex:none!important;font-size:12px}
+  #dock img,#dock .icon{height:37px;width:auto}
+  #dock .icon{width:37px}
+  #nest{width:min(38vw,44vh);bottom:19%}
+  #thought,.playing #thought{top:14%;max-width:43vw;font-size:14px;padding:6px 12px}
+  #wardrobe{right:2%;left:auto;width:42%;bottom:3%;top:18%;transform:none;overflow:auto;padding:10px 14px}
+  #wardrobe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .wardrobe-item{min-width:0}
+  #wardrobe p{font-size:12px}
+  .wardrobe-heading{font-size:12px;gap:8px}
+  .wardrobe-heading h2{font-size:18px}
+  .wardrobe-heading .gold{font-size:14px;padding:5px 10px}
+  .dress-up-active #nest{left:27%;width:min(39vw,52vh);bottom:14%}
+  #notice{bottom:23%}
+}
+@media(max-height:450px) and (orientation:landscape) {
+  .intro{top:6%}
+  #incubation{top:7%}
+  .intro .overline{visibility:hidden}
+  .intro p{font-size:13px}
+  #choose-title{font-size:7vh;max-width:none}
+  #warmth{margin-top:1.6vh}
+  #warmth i{width:9px;height:9px}
+  .choices{--size:39vh}
+  .companion small{display:none}
+  #vitals{padding:9px 12px}
+  #dock img,#dock .icon{height:31px}
+  #dock .icon{width:31px;padding:4px}
+  #nest{bottom:21%}
+  #thought,.playing #thought{top:9%;font-size:13px}
+  .plaque{min-width:100%;font-size:17px;gap:2px;padding:0 6px}
+  .plaque img{height:32px}
+}
+@media (max-width: 550px) and (min-aspect-ratio: 3/5) and (max-height:560px) and (orientation:portrait) {
+  #dock img,#dock .icon{width:34px}
+  #dock{bottom:1.2%;padding:4px}
+  .intro{top:14%}
+  .choices{--size:min(43vw,32vh);bottom:3.5%}
+}
+@media (max-width:550px) and (max-height:560px) {
+  #room.hatching #tools{top:var(--top);right:var(--edge)}
+  #room.hatching #tools .utility{position:absolute;right:0;top:49px}
+  #incubation{top:21%}
+  #incubation h1{font-size:26px}
+  #incubation .overline{display:none}
+  #room.hatching #nest{width:min(59vw,36vh);bottom:17%}
+  #warm{font-size:17px;min-height:36px;padding:8px 20px;bottom:4%}
+}
+@media (max-width:315px) {
+  :root{--edge:8px}
+  .logo{font-size:18px}
+  .logo .icon,.plaque .icon{display:none}
+  .plaque{font-size:17px}
+  .companion small{font-size:10px}
+  .round{width:35px;height:35px}
+  #tools .utility{font-size:12px;gap:3px;padding:3px}
+  #tools .icon{width:15px}
+  #vitals{padding:8px}
+  #rename{font-size:17px}
+  #stage{font-size:11px}
+  #incubation h1{font-size:22px}
+  #dock{width:99%;padding:6px 2px}
+  #dock button{font-size:10px}
+  #dock img,#dock .icon{width:31px}
+  #inside .tabs button{font-size:12px;padding:8px 4px}
+  .wardrobe-heading h2{font-size:16px}
+  .wardrobe-heading{font-size:11px}
+}
+@media (max-height:560px) and (max-aspect-ratio:6/5) {
+  #room.hatching #tools{top:var(--top);right:var(--edge)}
+  #room.hatching #tools .utility{position:absolute;right:0;top:44px}
+  #dock img,#dock .icon{max-width:34px}
+  #dock button{font-size:11px}
+  #dock{bottom:1.5%}
+  .choices{--size:min(44vw,31vh);bottom:3.5%}
+  #incubation .overline{display:none}
+  #incubation{top:20%}
+}
+@media(prefers-reduced-motion:reduce){
+ #game-container *,#game-container:before,#game-container:after,#newborn{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,228 @@
+/* Starfall is scoped to a native dialog so home and adventure keep their controls. */
+#mini-game.starfall {
+    --sf-city: url("images/art/universe_background_v2.webp") center 46% / cover;
+    --sf-gold: #ffe0a0;
+    --sf-teal: #9df6ec;
+    position: fixed;
+    inset: 0;
+    width: min(650px, 100vw - 24px);
+    height: min(745px, 100vh - 24px);
+    height: min(745px, 100dvh - 24px);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #fcd392a3;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #12132b;
+    box-shadow: 0 24px 100px #02031ed1;
+    color: #fffaf5;
+    font: 500 16px/1.4 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    user-select: none;
+}
+.starfall, .starfall * { box-sizing: border-box; }
+.starfall::backdrop { background: #040618c9; backdrop-filter: blur(5px); }
+.starfall .sf-window { position: relative; display: flex; flex-direction: column; height: 100%; }
+.starfall .sf-head, .starfall .sf-foot, .starfall .sf-foot span {
+    display: flex;
+    align-items: center;
+}
+.starfall .sf-head, .starfall .sf-foot {
+    padding: 8px clamp(10px, 4vw, 24px);
+    justify-content: space-between;
+    background: linear-gradient(110deg,#1d1d40,#0d1228);
+}
+.starfall .sf-foot { border-top: 1px solid #fcd39255; }
+.starfall .sf-friend { width: 46px; height: 46px; object-fit: contain; }
+.starfall .sf-foot span { gap: 4px; }
+.starfall .sf-title { color: var(--sf-gold); font: 600 clamp(21px, 5vw, 30px)/1.1 Georgia, serif; }
+.starfall #gather-timer { color: var(--sf-gold); font-size: 21px; min-width: 2em; }
+.starfall #gather-combo { color: var(--sf-teal); font-size: 14px; font-weight: 650; min-width: 5.4em; }
+.starfall .sf-meter { height: 3px; background: #14172f; }
+.starfall .sf-meter div {
+    height: 100%;
+    background: linear-gradient(90deg,#66ddd6,#b1f9ff,#ffdf99);
+    transform-origin: left;
+}
+.starfall button {
+    display: grid;
+    place-items: center;
+    color: inherit;
+    font: 650 15px/1.2 system-ui, sans-serif;
+    background: none;
+    box-shadow: none;
+    padding: 0 14px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.starfall button:focus-visible { outline: 2px solid var(--sf-teal); outline-offset: 3px; }
+.starfall button:hover { filter: brightness(1.1); }
+.starfall button:active { transform: translateY(1px); }
+.starfall .sf-pause { width: 44px; padding: 0; background: #ffffff12; color: var(--sf-gold); }
+.starfall .sf-sky {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+    cursor: crosshair;
+    touch-action: none;
+    background: linear-gradient(#0d103749,#0c103a79 62%,#131030a8), var(--sf-city);
+}
+.starfall .sf-track {
+    position: absolute;
+    top: var(--sf-lip);
+    height: 1px;
+    width: 100%;
+    background: #b0f9fd66;
+    box-shadow: 0 0 8px #71f9ff;
+}
+.starfall #basket {
+    position: absolute;
+    bottom: 7px;
+    left: 0;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 5px #06092f) drop-shadow(0 -2px 6px #83feff96);
+    z-index: 1;
+}
+.starfall #basket.sf-ward { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 11px #00f4f5); }
+.starfall .sf-icon { width: 24px; height: 24px; display: block; pointer-events: none; }
+.starfall .sf-food { color: #ffb840; }
+.starfall .sf-water { color: #42cfff; }
+.starfall .sf-shard { color: #d289ff; }
+.starfall .sf-xp { color: #57f8d8; }
+.starfall .sf-hazard { color: #ff3357; }
+.starfall .sf-drop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    width: var(--sf-size);
+    height: var(--sf-size);
+    will-change: transform;
+}
+.starfall .sf-drop .sf-icon, .starfall .sf-guide .sf-icon {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 3px #040535) drop-shadow(0 0 7px currentColor);
+}
+.starfall .sf-orb {
+    border-radius: 50%;
+    border: 2px solid #d6fff7;
+    background: radial-gradient(ellipse at top,#6ebfd4,#443988 50%,#201b46);
+    box-shadow: 0 0 10px #7efff2;
+    color: var(--sf-teal);
+}
+.starfall .sf-burst {
+    position: absolute;
+    top: calc(var(--sf-lip) - 52px);
+    padding: 3px 10px;
+    background: #080a2299;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 750;
+    text-shadow: 0 1px 5px #030626;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: sf-collect .72s ease-out both;
+}
+@keyframes sf-collect {
+    from { transform: translate(-50%,8px) scale(.92); }
+    25% { transform: translate(-50%,-4px) scale(1.04); }
+    65% { opacity: 1; }
+    to { transform: translate(-50%,-28px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .starfall .sf-burst { animation-name: sf-fade; transform: translateX(-50%); }
+}
+@keyframes sf-fade { 65% { opacity: 1; } to { opacity: 0; } }
+.starfall #gather-powerups:not(:empty) {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 13px;
+    background: #131530d9;
+    color: var(--sf-teal);
+    border-radius: 24px;
+    border: 1px solid #bcfaff77;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.starfall .sf-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: clamp(8px, 2.35vh, 18px);
+    padding: 18px 14px;
+    overflow-y: auto;
+    background: linear-gradient(#18143610,#17123630 12%,#101535d6 39%,#0f112ded 70%,#0d102b), var(--sf-city);
+}
+.starfall .sf-cover[hidden] { display: none; }
+.starfall .sf-cover p, .starfall .sf-cover h2 { margin: 0; }
+.starfall .sf-cover .sf-kicker {
+    margin-top: auto;
+    color: var(--sf-teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 6px #040721;
+}
+.starfall .sf-cover h2 {
+    color: #ffebc7;
+    font: 500 clamp(31px, 7vw, 50px)/1.05 Georgia, serif;
+    text-shadow: 0 2px 9px #05072c;
+}
+.starfall .sf-how { line-height: 1.6; text-shadow: 0 2px 5px #05072c; }
+.starfall .sf-guide {
+    width: min(400px,100%);
+    padding: 17px 0;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    border-block: 1px solid #ffe1a843;
+    font-size: 14px;
+}
+.starfall .sf-guide span { display: grid; place-items: center; gap: 6px; }
+.starfall .sf-guide span:last-child { color: #ffa4b8; }
+.starfall .sf-guide .sf-icon { width: 35px; height: 35px; }
+.starfall .sf-trait { max-width: 420px; color: #d9ddfb; font-size: 14px; overflow-wrap: anywhere; }
+.starfall .sf-start {
+    min-height: 52px;
+    width: min(290px, 100%);
+    background: linear-gradient(#ffeab7,#efb566);
+    border: 1px solid #fff2c9;
+    box-shadow: 0 3px 15px #ffd68320, inset 0 -2px #99522866;
+    color: #241b2d;
+    font-size: 17px;
+}
+.starfall .sf-home { margin-top: -6px; color: #e3e4fc; }
+.starfall .sf-home:hover { text-decoration: underline; }
+@media (max-width: 430px) {
+    #mini-game.starfall { width: calc(100vw - 12px); border-radius: 17px; font-size: 15px; }
+    .starfall .sf-foot .sf-icon { width: 20px; height: 20px; }
+}
+@media (max-height: 535px) {
+    #mini-game.starfall { height: 96vh; height: 96dvh; border-radius: 14px; }
+    .starfall .sf-head, .starfall .sf-foot { padding-block: 0; }
+    .starfall .sf-friend { width: 35px; height: 35px; }
+    .starfall .sf-cover { gap: 6px; padding-block: 6px; background: linear-gradient(#131433aa,#0d102b), var(--sf-city); }
+    .starfall .sf-cover h2 { font-size: 29px; }
+    .starfall .sf-how { font-size: 14px; line-height: 1.25; }
+    .starfall .sf-guide { padding-block: 6px; font-size: 13px; }
+    .starfall .sf-guide .sf-icon { width: 26px; height: 26px; }
+    .starfall .sf-start { min-height: 44px; }
+    .starfall .sf-home { margin-bottom: auto; }
+}

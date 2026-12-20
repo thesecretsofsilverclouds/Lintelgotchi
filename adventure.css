@@ -1,0 +1,196 @@
+#tower-defense-container { display: none; }
+body.adventure-open { overflow: hidden; }
+body.adventure-open #tower-defense-container {
+    --gold: #ffdb94;
+    --mint: #8cf7e1;
+    --board: min(800px, calc(100vw - 342px), max(600px, calc(133dvh - 150px)));
+    display: grid;
+    grid-template-columns: var(--board) 280px;
+    align-content: safe center;
+    justify-content: center;
+    gap: 16px;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+    background: radial-gradient(ellipse at 20% 40%, #273260, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, #44284f, transparent 65%), #080d22;
+    color: #fffbef;
+    font: 500 15px/1.35 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+}
+#tower-defense-container, #tower-defense-container * { box-sizing: border-box; }
+#tower-defense-container header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: space-between;
+}
+#tower-defense-container h2 {
+    margin: 0;
+    color: #fff3d9;
+    font: 500 32px/1.1 Georgia, serif;
+}
+#tower-defense-container h2::before { content: '✦ '; color: var(--gold); }
+#tower-defense-info {
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(10px, 3vw, 42px);
+    align-items: center;
+    color: #fbf5ff;
+    font-weight: 650;
+}
+#td-presence-display { color: var(--gold); }
+#td-health-display { color: var(--mint); }
+#tower-defense-canvas {
+    width: 100%;
+    height: auto;
+    align-self: center;
+    border-radius: 18px;
+    outline: 1px solid #ffdf9d;
+    box-shadow: 0 0 0 5px #100f2480, 0 16px 45px #05051870;
+    background: #10142b;
+    touch-action: manipulation;
+}
+#tower-defense-ui {
+    display: grid;
+    align-content: center;
+    gap: clamp(6px, 1.2dvh, 12px);
+    grid-template-rows: 62px repeat(5, minmax(50px, 1fr)) 46px 48px;
+}
+#td-status-display {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #f6e9ff;
+    font-size: 15px;
+}
+#tower-defense-container button {
+    margin: 0;
+    padding: 6px 10px;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid #aab3de69;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #292c51, #171930);
+    color: inherit;
+    font: 600 15px/1.2 system-ui, sans-serif;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+#tower-defense-container button:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+#tower-defense-container button:hover:enabled { border-color: var(--gold); }
+#tower-defense-container button:disabled { cursor: default; opacity: .65; }
+#tower-defense-container button[aria-pressed=true] {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, #57416c, #333867);
+    box-shadow: inset 0 0 0 1px var(--gold), 0 0 14px #eeac5640;
+}
+#tower-defense-ui button[id^=td-place] {
+    display: grid;
+    align-content: center;
+    align-items: center;
+    grid-template-columns: 48px 1fr auto;
+    text-align: left;
+    column-gap: 10px;
+    padding: 2px 10px;
+}
+#tower-defense-ui button img { width: 46px; height: 46px; grid-row: 1 / 3; }
+#tower-defense-ui button small { color: #c9cce4; font-size: 13px; font-weight: 500; }
+#tower-defense-ui button span { grid-row: 1 / 3; grid-column: 3; color: var(--gold); }
+#td-context-menu:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 6px;
+}
+#td-tip {
+    align-self: center;
+    color: var(--mint);
+    text-align: center;
+    font-size: 14px;
+}
+#td-context-menu button { padding: 4px; font-size: 14px; color: var(--mint); }
+#tower-defense-ui #td-start-button {
+    grid-row: -2;
+    color: #28152c;
+    background: linear-gradient(#ffedbe, #f7bd68);
+    border: 1px solid #fff4d4;
+    font-size: 16px;
+    font-weight: 750;
+}
+#tower-defense-ui #td-start-button:disabled {
+    opacity: 1;
+    background: #13152e;
+    border-color: #998eac6b;
+    color: #cfc8df;
+}
+@media (max-width: 819px) and (orientation: portrait), (max-width: 629px) {
+    body.adventure-open #tower-defense-container {
+        grid-template-columns: min(100%, max(300px, 133dvh - 498px), 690px);
+        gap: 10px;
+    }
+    #tower-defense-container header { flex-wrap: wrap; gap: 5px; }
+    #tower-defense-container h2 { font-size: 26px; }
+    #tower-defense-info { order: 1; width: 100%; gap: 4px; font-size: clamp(12px, 3.7vw, 16px); }
+    #tower-defense-ui {
+        grid-template-columns: repeat(5,minmax(0,1fr));
+        grid-template-rows: 44px auto 44px 46px;
+        gap: 6px;
+    }
+    #td-status-display, #td-tip, #td-context-menu, #td-start-button { grid-column: 1 / -1; }
+    #td-status-display { font-size: 14px; }
+    #tower-defense-ui button[id^=td-place] {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 2px 0 5px;
+        font-size: clamp(11px, 3.2vw, 15px);
+        border-radius: 9px;
+    }
+    #tower-defense-ui button img { width: clamp(36px, 11vw, 54px); height: auto; }
+    #tower-defense-ui button small { display: none; }
+}
+@media (orientation: landscape) and (min-width: 630px) and (max-height: 575px) {
+    body.adventure-open #tower-defense-container {
+        grid-template-columns: min(calc(100vw - 302px), max(350px, 133dvh - 118px)) 270px;
+        gap: 8px;
+    }
+    #tower-defense-container h2 { font-size: 22px; }
+    #tower-defense-info { font-size: 13px; gap: 12px; }
+    #tower-defense-ui {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+        grid-template-rows: 44px 68px 68px 44px 44px;
+        gap: 4px;
+    }
+    #td-status-display, #td-tip, #td-context-menu, #td-start-button { grid-column: 1 / -1; }
+    #td-status-display { font-size: 13px; }
+    #tower-defense-ui button[id^=td-place] {
+        grid-column: span 2;
+        grid-template-columns: 1fr;
+        grid-template-rows: 30px 14px 14px;
+        justify-items: center;
+        padding: 0;
+        font-size: 12px;
+    }
+    #tower-defense-ui button:is(#td-place-whisper, #td-place-chill) { grid-column: span 3; }
+    #tower-defense-ui button img { width: 30px; height: 30px; grid-row: auto; }
+    #tower-defense-ui button span { grid-column: auto; grid-row: auto; }
+    #tower-defense-ui button small { display: none; }
+}
+@media (orientation: landscape) and (min-width: 630px) and (max-height: 359px) {
+    body.adventure-open #tower-defense-container {
+        grid-template-columns: min(calc(100vw - 302px), max(298px, 133dvh - 92px)) 270px;
+        gap: 5px;
+        padding-block: 4px;
+    }
+    #tower-defense-ui { grid-template-rows: 36px 58px 58px 44px 44px; gap: 3px; }
+    #tower-defense-ui button[id^=td-place] { grid-template-rows: 26px 14px 14px; }
+    #tower-defense-ui button img { width: 26px; height: 26px; }
+}
